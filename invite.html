@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>팍씨 친구 초대</title>
+<meta property="og:title" content="팍씨 친구 초대">
+<meta property="og:description" content="링크를 누르면 팍씨 앱에서 바로 친구가 돼요">
+<style>
+  body { margin: 0; background: #FFFFFF; color: #172B36; font: 18px/1.6 -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  main { max-width: 480px; margin: 0 auto; padding: 48px 24px 64px; }
+  h1 { font-size: 28px; color: #10364B; margin: 0 0 8px; }
+  p { margin: 0 0 16px; color: #4B606C; }
+  .btn { display: block; box-sizing: border-box; width: 100%; min-height: 64px; padding: 18px; margin: 24px 0 12px;
+         border-radius: 16px; background: #0E6E95; color: #FFFFFF; font-size: 22px; font-weight: 700; text-align: center; text-decoration: none; }
+  .btn.sub { background: #E3F3FA; color: #0E6E95; margin-top: 0; }
+  .code { margin-top: 32px; padding: 16px; border: 1px solid #DCE5EA; border-radius: 12px; }
+  .code b { display: block; font-size: 32px; letter-spacing: 4px; color: #10364B; }
+</style>
+</head>
+<body>
+<main>
+  <h1>팍씨 친구 초대</h1>
+  <p>아래 단추를 누르면 팍씨 앱이 열리고, 로그인하면 바로 친구가 돼요.</p>
+  <a class="btn" id="open" href="#">앱에서 친구 되기</a>
+  <a class="btn sub" href="https://play.google.com/store/apps/details?id=com.parkc.app">앱이 없으면 설치하기</a>
+  <div class="code" id="codeBox" hidden>
+    <p>앱을 새로 설치했다면 앱에서 계정 → 친구 → "초대 코드 입력"에 아래 코드를 넣어 주세요.</p>
+    <b id="code"></b>
+  </div>
+</main>
+<script>
+  // 코드는 영문·숫자 6자리만 받음 (그 밖의 값은 버림)
+  var m = location.search.match(/[?&]code=([A-Za-z0-9]{6})(?:&|$)/);
+  var code = m ? m[1].toUpperCase() : null;
+  var store = 'https://play.google.com/store/apps/details?id=com.parkc.app';
+  var android = /Android/i.test(navigator.userAgent);
+  var appUrl = code
+    ? (android
+        ? 'intent://invite?code=' + code + '#Intent;scheme=parkc;package=com.parkc.app;S.browser_fallback_url=' + encodeURIComponent(store) + ';end'
+        : 'parkc://invite?code=' + code)
+    : store;
+  document.getElementById('open').href = appUrl;
+  if (code) {
+    document.getElementById('code').textContent = code;
+    document.getElementById('codeBox').hidden = false;
+    location.href = appUrl; // 바로 앱 열기 시도 (막히면 위 단추로)
+  }
+</script>
+</body>
+</html>
